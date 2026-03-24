@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nút nhấn Bật/Tắt</title>
+    <style>
+        /* Thiết lập nền trắng cho toàn bộ trang */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Phong cách cho nút nhấn */
+        .toggle-btn {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Trạng thái mặc định (OFF - Màu đỏ) */
+        .off {
+            background-color: #ff4d4d;
+        }
+
+        /* Trạng thái khi bật (ON - Màu xanh lá) */
+        .on {
+            background-color: #2ecc71;
+        }
+
+        /* Hiệu ứng khi nhấn giữ nút */
+        .toggle-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="powerBtn" class="toggle-btn off" onclick="toggleStatus()">OFF</button>
+
+    <script>
+        function toggleStatus() {
+            const btn = document.getElementById('powerBtn');
+            
+            // Kiểm tra trạng thái hiện tại để chuyển đổi
+            if (btn.classList.contains('off')) {
+                // Chuyển sang ON
+                btn.classList.remove('off');
+                btn.classList.add('on');
+                btn.innerText = 'ON';
+            } else {
+                // Chuyển sang OFF
+                btn.classList.remove('on');
+                btn.classList.add('off');
+                btn.innerText = 'OFF';
+            }
+        }
+    </script>
+
+</body>
+</html>
